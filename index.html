@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد منار 🎂</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Tahoma", "Arial", sans-serif;
+    background: linear-gradient(165deg, #fff5f8 0%, #f7f4ff 55%, #fff0f5 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #2f2a33;
+    text-align: center;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    max-width: 430px;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* المرحلة الأولى: الباسورد */
+  .lock-card {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 28px 22px;
+    box-shadow: 0 12px 32px rgba(214, 120, 160, 0.14);
+    border: 1px solid #ffe3ec;
+  }
+
+  .bear {
+    font-size: 52px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .lock-title {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #262229;
+  }
+
+  .lock-subtitle {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #77727d;
+  }
+
+  .pass-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 16px;
+    border: 2px solid #f7c6d7;
+    background: #fffafb;
+    color: #2b262e;
+    outline: none;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .pass-input:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.15);
+  }
+
+  .open-btn {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff7eb3 0%, #c48cff 100%);
+    box-shadow: 0 8px 20px rgba(196, 140, 255, 0.32);
+    transition: transform 0.15s ease;
+  }
+
+  .open-btn:active {
+    transform: scale(0.98);
+  }
+
+  .hint-text {
+    margin: 16px 0 0;
+    font-size: 13.5px;
+    color: #87818e;
+  }
+
+  .error-msg {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #e03158;
+    font-weight: 700;
+    min-height: 18px;
+  }
+
+  /* المرحلة الثانية: الظرف */
+  .step2-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #2c2730;
+    margin: 0 0 24px;
+  }
+
+  .envelope-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .envelope {
+    position: relative;
+    width: 250px;
+    height: 165px;
+    background: linear-gradient(145deg, #f3d5de, #e5b8c8);
+    border-radius: 14px;
+    box-shadow: 0 14px 28px rgba(160, 95, 120, 0.22);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+
+  .envelope:hover {
+    transform: translateY(-4px);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    background: linear-gradient(180deg, #f29cb8 0%, #e07a9c 100%);
+    clip-path: polygon(0 0, 50% 82%, 100% 0);
+  }
+
+  .envelope-heart {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ef6f97;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(210, 75, 120, 0.35);
+    z-index: 2;
+  }
+
+  .tap-hint {
+    margin-top: 18px;
+    font-size: 15px;
+    color: #6b6673;
+    font-weight: 600;
+  }
+
+  /* المرحلة الثالثة: الجواب والصور */
+  .letter-top-tag {
+    font-size: 13px;
+    color: #7c7685;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .recipient-name {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 22px;
+    color: #2b2630;
+  }
+
+  .recipient-name span {
+    color: #ff5d8f;
+  }
+
+  .note-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px 20px 22px;
+    box-shadow: 0 10px 26px rgba(130, 95, 120, 0.12);
+    margin-bottom: 24px;
+  }
+
+  .tape-top {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 92px;
+    height: 24px;
+    background: rgba(255, 182, 209, 0.78);
+    border-radius: 3px;
+  }
+
+  .letter-body {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #322d37;
+    white-space: pre-line;
+    text-align: justify;
+  }
+
+  .sender-sign {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: #e85d8a;
+  }
+
+  .photos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .polaroid {
+    position: relative;
+    background: #ffffff;
+    padding: 8px 8px 14px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(120, 90, 110, 0.14);
+  }
+
+  .polaroid:nth-child(1) {
+    transform: rotate(-2deg);
+  }
+
+  .polaroid:nth-child(2) {
+    transform: rotate(2deg);
+  }
+
+  .photo-tape {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 58px;
+    height: 18px;
+    border-radius: 2px;
+  }
+
+  .polaroid:nth-child(1) .photo-tape {
+    background: rgba(255, 185, 210, 0.85);
+  }
+
+  .polaroid:nth-child(2) .photo-tape {
+    background: rgba(196, 174, 255, 0.85);
+  }
+
+  .polaroid img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. شاشة الباسورد -->
+  <div class="screen active" id="screen-lock">
+    <div class="lock-card">
+      <div class="bear">🧸</div>
+      <h1 class="lock-title">استنى استنى! 🔒</h1>
+      <p class="lock-subtitle">الجواب ده سر... اكتب الباسوورد</p>
+
+      <input type="text" class="pass-input" id="passInput" placeholder="اكتب الباسوورد">
+      <button class="open-btn" onclick="unlockLetter()">افتح الجواب 🥺</button>
+
+      <p class="error-msg" id="errorMsg"></p>
+      <p class="hint-text">Hint: عيد ميلادي يوم ايه؟ 🤨</p>
+    </div>
+  </div>
+
+  <!-- 2. شاشة الظرف -->
+  <div class="screen" id="screen-envelope">
+    <h2 class="step2-title">شاطر</h2>
+    <div class="envelope-wrap" onclick="openLetter()">
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-heart">♡</div>
+      </div>
+      <div class="tap-hint">دوس ع الجواب</div>
+    </div>
+  </div>
+
+  <!-- 3. شاشة الجواب والصور -->
+  <div class="screen" id="screen-letter">
+    <div class="letter-top-tag">✦ جواب مخصوص ليكِ ✦</div>
+    <h2 class="recipient-name">لـ <span>منار</span> ♡</h2>
+
+    <div class="note-card">
+      <div class="tape-top"></div>
+      <p class="letter-body">بقالي ساعة بكتب وامسح، محتارة ابدأ منين ولا اوصف ايه؟؟ الموضوع مش مجرد كلمتين كل سنة وأنتِ طيبة وخلاص الفكرة أن مفيش كلام فى الدنيا يوصف غلاوتك عندى، عشرة " 8 سنين " صديقة الطفولة، كل سنة وأنتِ طيبة يا حياتي عقبال العمر كله واحنا سوا، ممتنة لكل لحظة عشناها سوا خروجاتنا، ضحكنا، هزارنا، فيديوهاتنا، الكول اللى بنقعد فيه بالساعات، الوحيدة اللى ببقي معاها على طبيعتي من غير زواق، مش محتاجة أجمل كلامي ولا أداري حاجة عارفين عن بعض كل تفصيلة، كنتي جنبي فى كل حاجة الوحش قبل الحلو وعدينا بحاجات كتيرة سوا ولسه هنعدي كمان فى النهاية، أنتِ مش صحبتي بس، أنتِ "الأمان" اللي بهرب ليه من دوشة الدنيا، حتى رغم بعدنا عن بعض وان المسافات فرقتنا إلا وإنك دايماً جنبي وبتشجعيني لما اقع، حقيقي ممتنة لكل ثانية جمعتنا ببعض، وعقبال العُمر كله وإحنا سوا يا حبيبي🫂🫀
+
+Happy 20 😍</p>
+      <p class="sender-sign">أسماء</p>
+    </div>
+
+    <div class="photos-grid">
+      <div class="polaroid">
+        <div class="photo-tape"></div>
+        <img src="pic1.jpg" alt="صورة 1">
+      </div>
+      <div class="polaroid">
+        <div class="photo-tape"></div>
+        <img src="pic2.jpg" alt="صورة 2">
+      </div>
+    </div>
+  </div>
+
+<script>
+  const CORRECT_PASS = "20/1/2007";
+
+  function unlockLetter() {
+    const input = document.getElementById("passInput").value.trim();
+    const errorEl = document.getElementById("errorMsg");
+
+    if (input === CORRECT_PASS) {
+      errorEl.textContent = "";
+      document.getElementById("screen-lock").classList.remove("active");
+      document.getElementById("screen-envelope").classList.add("active");
+    } else {
+      errorEl.textContent = "الباسوورد غلط... جرب تاني 🥺";
+    }
+  }
+
+  function openLetter() {
+    document.getElementById("screen-envelope").classList.remove("active");
+    document.getElementById("screen-letter").classList.add("active");
+  }
+
+  document.getElementById("passInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+      unlockLetter();
+    }
+  });
+</script>
+
+</body>
+</html>
